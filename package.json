@@ -1,0 +1,29 @@
+{
+  "name": "polybot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PolyBot - Polymarket simulation bot and trading dashboard",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,dashboard -c cyan,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "bot": "npm run bot -w backend",
+    "backtest": "npm run backtest -w backend",
+    "worker": "npm run worker -w backend",
+    "db:reset:simulation": "npm run db:reset:simulation -w backend",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop ecosystem.config.js",
+    "pm2:logs": "pm2 logs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "pm2": "^5.4.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

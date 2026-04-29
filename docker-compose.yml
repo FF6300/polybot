@@ -1,0 +1,20 @@
+services:
+  polybot:
+    image: node:20-bookworm
+    working_dir: /app
+    command: sh -c "npm ci && npm run build && npm run start"
+    ports:
+      - "4000:4000"
+      - "4173:4173"
+    volumes:
+      - ./:/app
+      - polybot_node_modules:/app/node_modules
+      - polybot_data:/app/backend/data
+    env_file:
+      - .env
+    environment:
+      MODE: SIMULATION
+
+volumes:
+  polybot_node_modules:
+  polybot_data:
